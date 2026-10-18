@@ -1,0 +1,84 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  background: #f4f6f8;
+}
+
+.page {
+  padding: 16px 20px 32px;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.page-sub {
+  color: #8c8c8c;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.metric-card {
+  border-radius: 8px;
+}
+
+.metric-card .ant-card-body {
+  padding: 14px 16px;
+}
+
+.metric-label {
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.metric-value {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-extra {
+  color: #bfbfbf;
+  font-size: 12px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-total {
+  margin-top: 8px;
+  color: #595959;
+  font-size: 12px;
+}
+
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eaf5ee 0%, #f4f6f8 60%);
+}
+
+.login-card {
+  width: 420px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.demo-banner {
+  margin: 0 0 12px;
+}
+
+.pos-total {
+  font-size: 20px;
+  font-weight: 600;
+}

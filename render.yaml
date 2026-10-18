@@ -1,0 +1,41 @@
+# Render 部署配置（基础设施即代码 / Blueprint）
+# 用法：在 Render 新建 Blueprint，连接本 Git 仓库，选择此文件即可一键部署。
+# 文档：https://render.com/docs/deploy-to-render
+#
+# 说明：本项目是「后端 Express + 前端静态托管」的单体容器，
+# 已做成「公开只读演示模式」（免登录、所有写入返回 403），适合公网分享。
+
+services:
+  - type: web
+    name: fresh-shop-console
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Render 会自动注入 PORT，应用会监听该端口，请勿在此写死端口。
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # 公开只读演示：无需登录、写入一律 403、自动生成演示商户 DEMO01
+      - key: PUBLIC_DEMO
+        value: "true"
+      - key: ENABLE_DEMO_SEED
+        value: "true"
+      - key: AUTO_MIGRATE
+        value: "true"
+      - key: DB_PATH
+        value: /app/data/app.db
+      - key: BACKUP_DIR
+        value: /app/data/backups
+      - key: LOG_LEVEL
+        value: info
+      # JWT 密钥（只读模式下用于签发 VIEWER 令牌；生产环境必须 >= 16 位）。
+      # 下方为已生成的占位值，强烈建议你在 Render 后台 Environment 里替换成自己的：
+      #   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+      - key: JWT_SECRET
+        value: 3ec07b632d174ea5ab7ee11a8fa1c92da298ee5cc5e7a9c83ab7e56e0bbd1f4e40577a6ffffb95053899fb2178e00c86
+    healthCheckPath: /
+    # 可选：持久化磁盘（只读 demo 不需要，容器重启会自动重新生成 DEMO01）。
+    # 若希望数据在重启后保留，取消注释并在后台确认磁盘配置：
+    # disk:
+    #   name: data
+    #   mountPath: /app/data
+    #   sizeGB: 1

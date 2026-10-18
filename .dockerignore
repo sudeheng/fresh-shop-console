@@ -1,0 +1,39 @@
+# 依赖与构建产物
+node_modules
+**/node_modules
+server/dist
+web/dist
+dist
+
+# 本地数据与密钥
+data
+backups
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+.env.*.local
+*.dev-jwt-secret
+
+# 日志
+*.log
+npm-debug.log*
+logs
+
+# 版本控制与编辑器
+.git
+.gitignore
+.gitattributes
+.github
+.idea
+.vscode
+.DS_Store
+
+# 文档（镜像内不需要）
+docs
+
+# 测试与覆盖
+coverage
+server/tests
+**/*.test.ts

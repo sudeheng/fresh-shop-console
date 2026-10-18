@@ -1,0 +1,37 @@
+# 线下商户运营管理工作台 —— 一键部署（公开只读 demo）
+#
+# 用法：
+#   1) cp .env.example .env   &&   编辑 .env 设置 JWT_SECRET（务必修改！）
+#   2) docker compose up -d --build
+#   3) 浏览器访问 http://<服务器IP>:8787
+#
+# 数据持久化：./data 目录挂载到容器内 /app/data，重启/升级不丢数据。
+# 如需备份：docker compose exec app node server/dist/scripts/backup.js  （或直接 cp ./data/app.db）
+
+services:
+  app:
+    build: .
+    image: fruit-shop-console:latest
+    container_name: fruit-shop-console
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      PUBLIC_DEMO: "true"          # 公开只读演示：免登录、禁止写入
+      ENABLE_DEMO_SEED: "true"     # 首次启动自动生成演示商户 DEMO01
+      AUTO_MIGRATE: "true"
+      DB_PATH: /app/data/app.db
+      BACKUP_DIR: /app/data/backups
+      JWT_SECRET: ${JWT_SECRET}            # 来自 .env，生产必填
+      PLATFORM_ADMIN_TOKEN: ${PLATFORM_ADMIN_TOKEN:-}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
