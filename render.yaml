@@ -9,6 +9,7 @@ services:
   - type: web
     name: fresh-shop-console
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     # Render 会自动注入 PORT，应用会监听该端口，请勿在此写死端口。
     envVars:
@@ -27,12 +28,10 @@ services:
         value: /app/data/backups
       - key: LOG_LEVEL
         value: info
-      # JWT 密钥（只读模式下用于签发 VIEWER 令牌；生产环境必须 >= 16 位）。
-      # 下方为已生成的占位值，强烈建议你在 Render 后台 Environment 里替换成自己的：
-      #   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+      # JWT 密钥由 Render 在首次部署时随机生成，不在仓库中保存实际密钥。
       - key: JWT_SECRET
-        value: 3ec07b632d174ea5ab7ee11a8fa1c92da298ee5cc5e7a9c83ab7e56e0bbd1f4e40577a6ffffb95053899fb2178e00c86
-    healthCheckPath: /
+        generateValue: true
+    healthCheckPath: /api/health
     # 可选：持久化磁盘（只读 demo 不需要，容器重启会自动重新生成 DEMO01）。
     # 若希望数据在重启后保留，取消注释并在后台确认磁盘配置：
     # disk:
